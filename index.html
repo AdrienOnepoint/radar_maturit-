@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+<meta charset='UTF-8'/>
+<title>Diagnostic IA - Maturité</title>
+
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    background:#fff; 
+    margin:40px; 
+    color:#111; 
+}
+h1 { 
+    color:#0045c5; 
+    font-size: 32px;
+}
+.section { 
+    margin-bottom:40px; 
+}
+.question { 
+    margin:15px 0; 
+}
+input[type=number] {
+    width: 60px;
+    padding: 6px;
+    font-size: 15px;
+}
+button { 
+    background:#0045c5; 
+    color:white; 
+    padding:10px 20px; 
+    border:none; 
+    cursor:pointer; 
+    font-size: 16px;
+    margin-top: 20px;
+}
+button:hover {
+    opacity: 0.85;
+}
+
+.result-bar { 
+    width:100%; 
+    background:#e5e5e5; 
+    height:20px; 
+    border-radius:4px; 
+    margin-top:10px; 
+}
+.result-fill { 
+    height:100%; 
+    background:#0045c5; 
+    width:0%; 
+    border-radius:4px; 
+}
+</style>
+</head>
+
+<body>
+
+<h1>Diagnostic de maturité IA</h1>
+<p>Répondez aux questions puis cliquez sur « Calculer ».</p>
+
+<div id='questions'>
+
+<h2>Axe 1 — Compétences & culture IA</h2>
+<div class='question'>
+1. Nous comprenons globalement les concepts clés de l’IA.<br>
+<input type='number' min='1' max='5' id='q1'/>
+</div>
+
+<div class='question'>
+2. Nous maîtrisons suffisamment les outils IA.<br>
+<input type='number' min='1' max='5' id='q2'/>
+</div>
+
+<h2>Axe 2 — Usages opérationnels</h2>
+<div class='question'>
+3. Nous intégrons l’IA dans nos tâches quotidiennes.<br>
+<input type='number' min='1' max='5' id='q3'/>
+</div>
+
+<div class='question'>
+4. Nous identifions de nouveaux cas d’usage IA.<br>
+<input type='number' min='1' max='5' id='q4'/>
+</div>
+
+<h2>Axe 3 — Automatisation & optimisation</h2>
+<div class='question'>
+5. Nous utilisons l’IA pour automatiser certaines tâches.<br>
+<input type='number' min='1' max='5' id='q5'/>
+</div>
+
+<div class='question'>
+6. Nous mesurons l’impact de ces automatisations.<br>
+<input type='number' min='1' max='5' id='q6'/>
+</div>
+
+<h2>Axe 4 — Sécurité, éthique & gouvernance</h2>
+<div class='question'>
+7. Nous appliquons les bonnes pratiques IA.<br>
+<input type='number' min='1' max='5' id='q7'/>
+</div>
+
+<div class='question'>
+8. Nous gérons les risques éthiques liés à l’IA.<br>
+<input type='number' min='1' max='5' id='q8'/>
+</div>
+
+</div>
+
+<button onclick='calcul()'>Calculer</button>
+
+<div id='resultat' class='section'></div>
+
+<script>
+function niveau(score){
+ if(score <= 2.5) return "Débutant";
+ if(score <= 3.8) return "Moyen";
+ return "Avancé";
+}
+
+function calcul(){
+ let v=[];
+ for(let i=1;i<=8;i++){ 
+    v.push(Number(document.getElementById('q'+i).value)); 
+ }
+
+ if(v.some(x=>!x)){ 
+    alert('Merci de répondre à toutes les questions.'); 
+    return; 
+ }
+
+ let axes=[
+  (v[0]+v[1])/2,
+  (v[2]+v[3])/2,
+  (v[4]+v[5])/2,
+  (v[6]+v[7])/2
+ ];
+
+ let global = (axes[0]+axes[1]+axes[2]+axes[3])/4;
+
+ document.getElementById('resultat').innerHTML = `
+ <h2>Résultats</h2>
+ <p><strong>Score global :</strong> ${global.toFixed(2)} / 5</p>
+ <p><strong>Niveau :</strong> ${niveau(global)}</p>
+
+ <div class='result-bar'>
+     <div class='result-fill' style='width:${global/5*100}%'></div>
+ </div>
+
+ <h3>Scores par axe</h3>
+ <ul>
+     <li>Compétences : ${axes[0].toFixed(2)}</li>
+     <li>Usages : ${axes[1].toFixed(2)}</li>
+     <li>Automatisation : ${axes[2].toFixed(2)}</li>
+     <li>Gouvernance : ${axes[3].toFixed(2)}</li>
+ </ul>
+ `;
+}
+</script>
+
+</body>
+</html>
